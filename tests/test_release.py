@@ -54,3 +54,19 @@ def test_runtime_dependencies_carry_lockfile_floors():
         assert match, f"{dep} needs a major.minor floor"
         name, floor = match.groups()
         assert floor == ".".join(locked[name].split(".")[:2]), (dep, locked[name])
+
+
+def test_readme_bibtex_version_matches_project_version():
+    project_version = tomllib.loads((ROOT / "pyproject.toml").read_text())["project"]["version"]
+    readme = (ROOT / "README.md").read_text()
+    pattern = (
+        r"<!-- x-release-please-start-version -->\s*"
+        r"```bibtex\n(?P<citation>.*?)\n```\s*"
+        r"<!-- x-release-please-end -->"
+    )
+    matches = list(re.finditer(pattern, readme, re.DOTALL))
+    assert len(matches) == 1
+    citation = matches[0].group("citation")
+    versions = re.findall(r"(?m)^[ \t]*version[ \t]*=[ \t]*\{([^}]+)\}[ \t]*$", citation)
+    assert versions == [project_version]
+    assert re.findall(r"\b\d+\.\d+\.\d+(?:[-+][\w.]+)?\b", citation) == [project_version]

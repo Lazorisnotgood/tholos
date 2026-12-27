@@ -257,6 +257,7 @@ Yes, with the Docker image for linux/amd64 and linux/arm64. On any address other
 
 Use [CITATION.cff](CITATION.cff), or this BibTeX:
 
+<!-- x-release-please-start-version -->
 ```bibtex
 @software{kaya2026tholos,
   author = {Mert Kaya},
@@ -267,6 +268,7 @@ Use [CITATION.cff](CITATION.cff), or this BibTeX:
   version = {0.4.0}
 }
 ```
+<!-- x-release-please-end -->
 </details>
 
 ## Documentation

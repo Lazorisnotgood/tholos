@@ -11,6 +11,7 @@
       "package-name": "tholos",
       "extra-files": [
         "CITATION.cff",
+        "README.md",
         "tests/test_package.py",
         {
           "type": "toml",
